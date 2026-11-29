@@ -2019,6 +2019,219 @@ async function callClaudeTools(system, user, tools, maxTokens) {
     };
   }
 }
+const ADVENT_KEY = "onyx2026",
+  ADVENT_HIDE = "coffeeLog_adventHidden",
+  ADVENT_YEAR = 2026;
+const ADVENT = [{
+  "d": 1,
+  "origin": "Colombia",
+  "name": "Aponte Village Honey",
+  "variety": "Field Blend",
+  "process": "Red Honey",
+  "region": "Nariño",
+  "notes": "Honeycrisp apple, butterscotch, cherry, vanilla"
+}, {
+  "d": 2,
+  "origin": "Ethiopia",
+  "name": "Anderacha",
+  "variety": "Landrace",
+  "process": "Washed",
+  "region": "Gera, Limu",
+  "notes": "Peach, chamomile, apricot, clove"
+}, {
+  "d": 3,
+  "origin": "Kenya",
+  "name": "Kiamwangi AA",
+  "variety": "SL28, SL34, Ruiri 11",
+  "process": "Washed",
+  "region": "Nyeri",
+  "notes": "Pomelo, rose hip, cranberry, chrysanthemum"
+}, {
+  "d": 4,
+  "origin": "India",
+  "name": "Ginimao Estate",
+  "variety": "S795",
+  "process": "Washed",
+  "region": "Chikmagalur",
+  "notes": "Blood orange, caramel, pineapple, almond pastry"
+}, {
+  "d": 5,
+  "origin": "Ethiopia",
+  "name": "Framily",
+  "variety": "Landrace",
+  "process": "Dry Washed",
+  "region": "Gedeb",
+  "notes": "Grilled peach, earl grey, milk chocolate, berries"
+}, {
+  "d": 6,
+  "origin": "Costa Rica",
+  "name": "Las Lajas Natural",
+  "variety": "Catuai, Caturra",
+  "process": "Natural",
+  "region": "Central Valley",
+  "notes": "Pineapple, hibiscus, blueberry, milk chocolate"
+}, {
+  "d": 7,
+  "origin": "Ethiopia",
+  "name": "Bishan Wate",
+  "variety": "Ethiopian Heirloom",
+  "process": "Washed",
+  "region": "Guji",
+  "notes": "Apricot, white tea, honeydew melon"
+}, {
+  "d": 8,
+  "origin": "El Salvador",
+  "name": "Santa Rosa",
+  "variety": "Pacamara",
+  "process": "Washed",
+  "region": "Chalatenango",
+  "notes": "White grape, plum, rose, milk chocolate"
+}, {
+  "d": 9,
+  "origin": "Ethiopia",
+  "name": "Yirgacheffe Biloya Anaerobic",
+  "variety": "JARC varieties, local landrace",
+  "process": "Anaerobic Natural",
+  "region": "Yirgacheffe, Kochere",
+  "notes": "Raspberry, floral honey, mandarin orange, sweet tea"
+}, {
+  "d": 10,
+  "origin": "Honduras",
+  "name": "Claudio Perez",
+  "variety": "Catuai",
+  "process": "Washed",
+  "region": "San Andrés, Lempira",
+  "notes": "Asian pear, pecan, tangerine, round"
+}, {
+  "d": 11,
+  "origin": "Colombia",
+  "name": "Las Moras Natural",
+  "variety": "Caturra, Bourbon, Colombia",
+  "process": "Natural",
+  "region": "Huila",
+  "notes": "Blackberry, black tea, bubblegum, mixed berries"
+}, {
+  "d": 12,
+  "origin": "Mexico",
+  "name": "Mazateca Mujeres",
+  "variety": "Bourbon, Typica",
+  "process": "Washed",
+  "region": "Sierra Mazateca, Oaxaca",
+  "notes": "Orange, fig, milk chocolate, tonka bean"
+}, {
+  "d": 13,
+  "origin": "Kenya",
+  "name": "Krampus",
+  "variety": "SL28, SL34, Batian",
+  "process": "Dry Washed",
+  "region": "Nyeri",
+  "notes": "Brûléed grapefruit, chocolate cake, baking spice, viscous"
+}, {
+  "d": 14,
+  "origin": "El Salvador",
+  "name": "Santa Rosa Honey",
+  "variety": "Pacamara",
+  "process": "Red Honey",
+  "region": "Chalatenango",
+  "notes": "Red grape, rose, mulberry, vanilla"
+}, {
+  "d": 15,
+  "origin": "Colombia",
+  "name": "Gerson Zambrano Honey",
+  "variety": "Caturra",
+  "process": "Red Honey",
+  "region": "Huila",
+  "notes": "Confectionary, grapefruit, kiwi, white flower"
+}, {
+  "d": 16,
+  "origin": "Panama",
+  "name": "Hacienda Barbara Catuai Natural",
+  "variety": "Catuai",
+  "process": "Natural",
+  "region": "Boquete",
+  "notes": "Blackberry compote, dark chocolate, raisin, spice"
+}, {
+  "d": 17,
+  "origin": "Kenya",
+  "name": "Thunguri",
+  "variety": "SL28, SL34, Batian, Ruiri 11",
+  "process": "Natural",
+  "region": "Mukurwe-ini, Nyeri County",
+  "notes": "Raspberry, apricot, rhubarb, strawberry candy"
+}, {
+  "d": 18,
+  "origin": "Mexico",
+  "name": "Santa Cruz Tonga",
+  "variety": "Bourbon, Marsellesa, Caturra",
+  "process": "Washed",
+  "region": "Chiapas",
+  "notes": "Plum, tamarind, sweet pear, star anise"
+}, {
+  "d": 19,
+  "origin": "Colombia",
+  "name": "John Diaz Pink Bourbon",
+  "variety": "Pink Bourbon",
+  "process": "Washed",
+  "region": "Huila",
+  "notes": "Confectionary, grapefruit, dried apple, round"
+}, {
+  "d": 20,
+  "origin": "Ethiopia",
+  "name": "Faysel Abdosh Keramo",
+  "variety": "Landrace",
+  "process": "Washed",
+  "region": "Sidama, Keramo",
+  "notes": "Pineapple, oolong tea, raisin, caramel"
+}, {
+  "d": 21,
+  "origin": "Colombia",
+  "name": "Jairo Arcila Strawberry",
+  "variety": "Castillo",
+  "process": "Strawberry Co-ferment, Red Honey",
+  "region": "Armenia, Quindío",
+  "notes": "Strawberry, red fruits, malt, vibrant"
+}, {
+  "d": 22,
+  "origin": "Colombia",
+  "name": "Edward Sandoval Chiroso",
+  "variety": "Chiroso",
+  "process": "Washed",
+  "region": "Tolima",
+  "notes": "Grapefruit, prune, raw sugar, minerality"
+}, {
+  "d": 23,
+  "origin": "Guatemala",
+  "name": "El Socorro Maracaturra",
+  "variety": "Maracaturra",
+  "process": "Washed",
+  "region": "Palencia",
+  "notes": "Chamomile, raw sugar, apple, white flower"
+}, {
+  "d": 24,
+  "origin": "Panama",
+  "name": "Chevas Gesha",
+  "variety": "Gesha",
+  "process": "Washed",
+  "region": "Boquete",
+  "notes": "White grape, jasmine, black tea, silky"
+}];
+const ADVENT_ESPRESSO = [4, 12, 13, 16],
+  ADVENT_FUNKY = [6, 9, 11, 17, 21];
+function adventToday() {
+  const n = new Date(),
+    y = n.getFullYear();
+  if (y < ADVENT_YEAR || y === ADVENT_YEAR && n.getMonth() < 11) return 0;
+  if (y === ADVENT_YEAR) return n.getDate();
+  return 99;
+}
+function adventTip(d) {
+  const base = "Switch: 28g coffee, 450g water just off the boil, 2 min steep, then drain. Two brews per bag.";
+  if (ADVENT_FUNKY.includes(d)) return "Fruit-forward process. Brew a little cooler, around 200°F. " + base;
+  if (ADVENT_ESPRESSO.includes(d)) return "Chocolate-leaning, a good one to try as espresso with the last 18g (start around 0 to 0·). Otherwise: " + base;
+  if (d === 24) return "The finale. Switch or V60 with paper, 205°F, and taste it as it cools. " + base;
+  return base;
+}
+const adventName = a => a.origin + " " + a.name;
 const SUGG_KEY = "coffeeLog_suggestions_v1",
   SHOPURLS_KEY = "coffeeLog_shopurls_v1";
 function loadSugg() {
@@ -4173,6 +4386,26 @@ function App() {
   const [matchUrl, setMatchUrl] = useState("");
   const [linkRes, setLinkRes] = useState(null);
   const [linkSaved, setLinkSaved] = useState({});
+  const [advDay, setAdvDay] = useState(() => {
+    const t = adventToday();
+    return t >= 1 && t <= 24 ? t : 1;
+  });
+  const [advForm, setAdvForm] = useState({
+    rating: 0,
+    notes: "",
+    method: "Switch"
+  });
+  const [advSaved, setAdvSaved] = useState(false);
+  const [advAll, setAdvAll] = useState(false);
+  const [advHidden, setAdvHidden] = useState(() => {
+    try {
+      return localStorage.getItem(ADVENT_HIDE) === "1";
+    } catch (e) {
+      return false;
+    }
+  });
+  const advT = adventToday();
+  const advShow = !advHidden && advT <= 31;
   const [matchHistory, setMatchHistory] = useState(loadMatchHistory);
   const [tastes, setTastes] = useState([]);
   const [compassRes, setCompassRes] = useState(null);
@@ -5269,6 +5502,42 @@ function App() {
     setAwayCapturedPhoto(null);
   };
   const delAway = id => setAwayLog(a => a.filter(x => x.id !== id));
+  const adventEntry = d => awayLog.find(x => x.advent === ADVENT_KEY && x.adventDay === d);
+  const openAdventDay = d => {
+    const e = adventEntry(d);
+    setAdvDay(d);
+    setAdvForm({
+      rating: e ? e.rating || 0 : 0,
+      notes: e ? e.notes || "" : "",
+      method: e ? e.method || "" : "Switch"
+    });
+    setAdvSaved(false);
+  };
+  const saveAdvent = () => {
+    const a = ADVENT.find(x => x.d === advDay);
+    if (!a) return;
+    const prev = adventEntry(advDay);
+    const entry = {
+      ...(prev || {}),
+      advent: ADVENT_KEY,
+      adventDay: a.d,
+      id: prev ? prev.id : Date.now(),
+      name: adventName(a),
+      roaster: snapRoaster("Onyx Coffee Lab", rGroups),
+      place: "Onyx Advent, Day " + a.d,
+      method: advForm.method,
+      origin: a.origin,
+      process: a.process,
+      roast: "",
+      flavorProfile: a.notes,
+      varietal: a.variety,
+      notes: advForm.notes,
+      rating: advForm.rating,
+      date: new Date(ADVENT_YEAR, 11, a.d).toLocaleDateString()
+    };
+    setAwayLog(l => prev ? l.map(x => x.id === prev.id ? entry : x) : [entry, ...l]);
+    setAdvSaved(true);
+  };
   const toggleCompare = id => setCompareIds(c => c.includes(id) ? c.filter(x => x !== id) : c.length >= 2 ? [c[1], id] : [...c, id]);
   const runDiscovery = async () => {
     setDiscoveryLoading(true);
@@ -5391,6 +5660,14 @@ function App() {
       picks
     });
   };
+  useEffect(() => {
+    const e = awayLog.find(x => x.advent === ADVENT_KEY && x.adventDay === advDay);
+    setAdvForm({
+      rating: e ? e.rating || 0 : 0,
+      notes: e ? e.notes || "" : "",
+      method: e ? e.method || "Switch" : "Switch"
+    });
+  }, [advDay]);
   const saveLinkPick = (p, i) => {
     setMatchHistory(h => {
       const nh = [{
@@ -5846,6 +6123,32 @@ Give me: dose, ${method === "espresso" ? "yield, time, temp, pre-brew" : method 
       .resume-note{margin:6px 14px 0;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--bg2);color:var(--text2);font-size:13px;display:flex;gap:12px;align-items:center;justify-content:space-between;line-height:1.45;}
       .drill-modal{max-height:78vh;overflow-y:auto;}
       .rank-row{width:100%;text-align:left;color:inherit;}
+      .adv-card{border:1px solid rgba(212,170,122,.45);background:linear-gradient(160deg,#2a1d14,#1b1410);border-radius:var(--r);padding:14px 15px 15px;margin-bottom:16px;}
+      .adv-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+      .adv-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);}
+      .adv-nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px;}
+      .adv-nav .btn{min-width:40px;font-size:18px;line-height:1;padding:6px 0;}
+      .adv-day{font-family:var(--serif);font-size:22px;color:var(--text);text-align:center;display:flex;flex-direction:column;align-items:center;}
+      .adv-day span{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:2px;}
+      .adv-name{font-family:var(--serif);font-size:21px;color:var(--gold);line-height:1.2;margin-top:4px;}
+      .adv-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.5;}
+      .adv-notes{font-style:italic;font-size:14px;color:var(--text2);margin-top:8px;}
+      .adv-tip{font-size:12.5px;color:var(--text3);margin-top:8px;line-height:1.5;padding:8px 10px;border-radius:var(--rs);background:rgba(255,255,255,.03);border:1px solid var(--border2);}
+      .adv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px;}
+      .adv-cell{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:9px;border:1px solid var(--border2);background:rgba(255,255,255,.02);color:var(--text3);font-family:var(--sans);cursor:pointer;}
+      .adv-cell b{font-size:14px;color:var(--text2);}
+      .adv-cell span{font-size:9.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .adv-cell.done{border-color:rgba(112,184,112,.5);}
+      .adv-cell.done span{color:var(--green);}
+      .adv-cell.today{border-color:var(--gold);}
+      .adv-cell.sel{background:var(--gold);border-color:var(--gold);}
+      .adv-cell.sel b,.adv-cell.sel span{color:#1a120a;}
+      .adv-banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:10px;padding:10px 14px 10px 10px;border-radius:var(--r);border:1px solid rgba(212,170,122,.45);background:linear-gradient(135deg,#2a1d14,#1b1410);color:var(--text);cursor:pointer;font-family:var(--sans);}
+      .adv-banner-d{width:40px;height:40px;border-radius:10px;background:var(--gold);color:#1a120a;font-family:var(--serif);font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+      .adv-banner-t{flex:1;min-width:0;display:flex;flex-direction:column;}
+      .adv-banner-t b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .adv-banner-t span{font-size:11.5px;color:var(--muted);margin-top:2px;}
+      .adv-edit{margin-left:8px;font-family:var(--sans);font-size:11px;color:var(--gold);background:none;border:1px solid rgba(212,170,122,.4);border-radius:999px;padding:1px 8px;vertical-align:middle;cursor:pointer;}
       .link-row{display:flex;gap:8px;margin-top:10px;}
       .link-row input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:16px;padding:10px 12px;border-radius:var(--rs);outline:none;}
       .link-row input:focus{border-color:var(--gold);}
@@ -6266,7 +6569,23 @@ Give me: dose, ${method === "espresso" ? "yield, time, temp, pre-brew" : method 
     autoCapitalize: "off"
   })), React.createElement("div", {
     className: "list-scroll"
-  }, beans.length === 0 && React.createElement("div", {
+  }, advShow && advT >= 1 && advT <= 24 && (() => {
+    const a = ADVENT.find(x => x.d === advT);
+    const e = adventEntry(advT);
+    return React.createElement("button", {
+      className: "adv-banner",
+      onClick: () => {
+        openAdventDay(advT);
+        setScreen("away");
+      }
+    }, React.createElement("span", {
+      className: "adv-banner-d"
+    }, advT), React.createElement("span", {
+      className: "adv-banner-t"
+    }, React.createElement("b", null, adventName(a)), React.createElement("span", null, e && e.rating > 0 ? "Rated " + e.rating + " / 10" : "Onyx Advent · tap to rate")), React.createElement("span", {
+      className: "bc-arrow"
+    }, "›"));
+  })(), beans.length === 0 && React.createElement("div", {
     className: "empty"
   }, "No beans yet — tap + Add above"), beans.length > 0 && shownBeans.length === 0 && React.createElement("div", {
     className: "empty"
@@ -8410,7 +8729,129 @@ Give me: dose, ${method === "espresso" ? "yield, time, temp, pre-brew" : method 
       marginBottom: 14,
       fontSize: 12
     }
-  }, "Quick log for coffee you tried at a cafe or elsewhere — no params needed."), addingAway && React.createElement("div", {
+  }, "Quick log for coffee you tried at a cafe or elsewhere — no params needed."), advShow && (() => {
+    const a = ADVENT.find(x => x.d === advDay) || ADVENT[0];
+    const done = ADVENT.filter(x => {
+      const e = adventEntry(x.d);
+      return e && e.rating > 0;
+    }).length;
+    const e = adventEntry(a.d);
+    return React.createElement("div", {
+      className: "adv-card"
+    }, React.createElement("div", {
+      className: "adv-top"
+    }, React.createElement("div", {
+      className: "adv-eyebrow"
+    }, "Onyx Advent · ", advT === 0 ? "starts Dec 1" : advT > 24 ? "finished" : "today is day " + advT, " · ", done, "/24 rated"), React.createElement("button", {
+      className: "btn-link",
+      onClick: () => {
+        setAdvHidden(true);
+        try {
+          localStorage.setItem(ADVENT_HIDE, "1");
+        } catch (err) {}
+      }
+    }, "Hide")), React.createElement("div", {
+      className: "adv-nav"
+    }, React.createElement("button", {
+      className: "btn sm",
+      disabled: a.d <= 1,
+      onClick: () => openAdventDay(a.d - 1)
+    }, "‹"), React.createElement("div", {
+      className: "adv-day"
+    }, "Day ", a.d, React.createElement("span", null, new Date(ADVENT_YEAR, 11, a.d).toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric"
+    }), advT >= 1 && a.d > advT ? " · not yet" : "")), React.createElement("button", {
+      className: "btn sm",
+      disabled: a.d >= 24,
+      onClick: () => openAdventDay(a.d + 1)
+    }, "›")), React.createElement("div", {
+      className: "adv-name"
+    }, adventName(a)), React.createElement("div", {
+      className: "adv-meta"
+    }, [a.process, a.variety, a.region].join(" · ")), React.createElement("div", {
+      className: "adv-notes"
+    }, a.notes), React.createElement("div", {
+      className: "adv-tip"
+    }, adventTip(a.d)), React.createElement("div", {
+      className: "sec-lbl",
+      style: {
+        margin: "12px 0 6px"
+      }
+    }, "Brewed with"), React.createElement("div", {
+      className: "tchips"
+    }, ["Switch", "V60", "AeroPress", "Espresso", "Moccamaster"].map(m => React.createElement("button", {
+      key: m,
+      type: "button",
+      className: "tchip" + (advForm.method === m ? " on" : ""),
+      onClick: () => {
+        setAdvForm(f => ({
+          ...f,
+          method: m
+        }));
+        setAdvSaved(false);
+      }
+    }, m))), React.createElement(StarRating, {
+      value: advForm.rating,
+      onChange: v => {
+        setAdvForm(f => ({
+          ...f,
+          rating: v
+        }));
+        setAdvSaved(false);
+      }
+    }), React.createElement("textarea", {
+      className: "ai-ta",
+      rows: 2,
+      placeholder: "A few words: what stood out, what you'd change",
+      value: advForm.notes,
+      onChange: ev => {
+        const v = ev.target.value;
+        setAdvForm(f => ({
+          ...f,
+          notes: v
+        }));
+        setAdvSaved(false);
+      }
+    }), React.createElement("div", {
+      className: "fa",
+      style: {
+        marginTop: 8
+      }
+    }, React.createElement("button", {
+      className: "btn p",
+      disabled: !advForm.rating && !advForm.notes.trim(),
+      onClick: saveAdvent
+    }, advSaved ? "✓ Saved" : e ? "Update" : "Save to Tasting Log"), React.createElement("button", {
+      className: "btn sm",
+      onClick: () => setAdvAll(v => !v)
+    }, advAll ? "Hide days" : "All 24 days")), advAll && React.createElement("div", {
+      className: "adv-grid"
+    }, ADVENT.map(x => {
+      const ex = adventEntry(x.d);
+      return React.createElement("button", {
+        key: x.d,
+        className: "adv-cell" + (x.d === a.d ? " sel" : "") + (ex && ex.rating > 0 ? " done" : "") + (advT >= 1 && advT <= 24 && x.d === advT ? " today" : ""),
+        onClick: () => openAdventDay(x.d)
+      }, React.createElement("b", null, x.d), React.createElement("span", null, ex && ex.rating > 0 ? ex.rating : {
+        "El Salvador": "Salvador",
+        "Costa Rica": "C. Rica",
+        "Guatemala": "Guate"
+      }[x.origin] || x.origin));
+    })));
+  })(), advHidden && advT <= 31 && React.createElement("button", {
+    className: "btn-link",
+    style: {
+      marginBottom: 12
+    },
+    onClick: () => {
+      setAdvHidden(false);
+      try {
+        localStorage.removeItem(ADVENT_HIDE);
+      } catch (err) {}
+    }
+  }, "Show Onyx Advent"), addingAway && React.createElement("div", {
     className: "ga-form"
   }, awayResumed && React.createElement("div", {
     className: "resume-note",
@@ -8592,7 +9033,17 @@ Give me: dose, ${method === "espresso" ? "yield, time, temp, pre-brew" : method 
       fontSize: 15,
       letterSpacing: 0
     }
-  }, a.name), React.createElement("div", {
+  }, a.name, a.advent && React.createElement("button", {
+    className: "adv-edit",
+    onClick: () => {
+      openAdventDay(a.adventDay);
+      try {
+        document.querySelector(".adv-card").scrollIntoView({
+          behavior: "smooth"
+        });
+      } catch (err) {}
+    }
+  }, "Edit")), React.createElement("div", {
     className: "ge-date"
   }, [a.roaster, a.place].filter(Boolean).join(" · "), " ", a.date && "· " + a.date), (a.origin || a.process || a.roast) && React.createElement("div", {
     className: "ge-note"
